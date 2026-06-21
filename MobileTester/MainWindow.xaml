@@ -1,0 +1,212 @@
+﻿<Window x:Class="MobileTester.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="BadanFit Mobile Tester"
+        Height="520" Width="640"
+        WindowStartupLocation="CenterScreen"
+        WindowStyle="None" AllowsTransparency="True" Background="Transparent"
+        ResizeMode="CanMinimize"
+        FontFamily="Segoe UI">
+
+    <Window.Resources>
+        <SolidColorBrush x:Key="Accent" Color="#D0F252"/>
+        <SolidColorBrush x:Key="AccentDim" Color="#7FAD39"/>
+        <SolidColorBrush x:Key="TextMain" Color="#F2F4F0"/>
+        <SolidColorBrush x:Key="TextMuted" Color="#8A93A0"/>
+        <SolidColorBrush x:Key="FieldBg" Color="#191F2B"/>
+        <SolidColorBrush x:Key="FieldBorder" Color="#2C3545"/>
+
+        <Style x:Key="NiceTextBox" TargetType="TextBox">
+            <Setter Property="Foreground" Value="{StaticResource TextMain}"/>
+            <Setter Property="CaretBrush" Value="{StaticResource Accent}"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Padding" Value="14,10"/>
+            <Setter Property="BorderThickness" Value="1.5"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="TextBox">
+                        <Border x:Name="bd" CornerRadius="10"
+                                Background="{StaticResource FieldBg}"
+                                BorderBrush="{StaticResource FieldBorder}"
+                                BorderThickness="{TemplateBinding BorderThickness}">
+                            <ScrollViewer x:Name="PART_ContentHost" Margin="{TemplateBinding Padding}"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsFocused" Value="True">
+                                <Setter TargetName="bd" Property="BorderBrush" Value="{StaticResource Accent}"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="NiceCombo" TargetType="ComboBox">
+            <Setter Property="Foreground" Value="{StaticResource TextMain}"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Height" Value="44"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ComboBox">
+                        <Grid>
+                            <ToggleButton x:Name="tb" Focusable="False" ClickMode="Press"
+                                          IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}">
+                                <ToggleButton.Template>
+                                    <ControlTemplate TargetType="ToggleButton">
+                                        <Border x:Name="bd" CornerRadius="10"
+                                                Background="{StaticResource FieldBg}"
+                                                BorderBrush="{StaticResource FieldBorder}"
+                                                BorderThickness="1.5">
+                                            <Grid>
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="*"/>
+                                                    <ColumnDefinition Width="34"/>
+                                                </Grid.ColumnDefinitions>
+                                                <Path Grid.Column="1" HorizontalAlignment="Center" VerticalAlignment="Center"
+                                                      Data="M0,0 L8,8 L16,0" Stroke="#9AA4B2" StrokeThickness="2"/>
+                                            </Grid>
+                                        </Border>
+                                        <ControlTemplate.Triggers>
+                                            <Trigger Property="IsMouseOver" Value="True">
+                                                <Setter TargetName="bd" Property="BorderBrush" Value="{StaticResource AccentDim}"/>
+                                            </Trigger>
+                                        </ControlTemplate.Triggers>
+                                    </ControlTemplate>
+                                </ToggleButton.Template>
+                            </ToggleButton>
+                            <ContentPresenter Margin="14,0,40,0" VerticalAlignment="Center"
+                                              Content="{TemplateBinding SelectionBoxItem}" IsHitTestVisible="False"/>
+                            <Popup IsOpen="{TemplateBinding IsDropDownOpen}" AllowsTransparency="True"
+                                   Placement="Bottom" Focusable="False" PopupAnimation="Slide">
+                                <Border Margin="0,6,0,0" CornerRadius="10" Background="#161B25"
+                                        BorderBrush="{StaticResource FieldBorder}" BorderThickness="1.5"
+                                        MaxHeight="260" MinWidth="{Binding ActualWidth, RelativeSource={RelativeSource TemplatedParent}}">
+                                    <ScrollViewer>
+                                        <StackPanel IsItemsHost="True"/>
+                                    </ScrollViewer>
+                                </Border>
+                            </Popup>
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="NiceComboItem" TargetType="ComboBoxItem">
+            <Setter Property="Foreground" Value="{StaticResource TextMain}"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Padding" Value="14,10"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ComboBoxItem">
+                        <Border x:Name="bd" Background="Transparent" CornerRadius="6" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="bd" Property="Background" Value="#222B3A"/>
+                            </Trigger>
+                            <Trigger Property="IsHighlighted" Value="True">
+                                <Setter TargetName="bd" Property="Background" Value="#27313F"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="LaunchButton" TargetType="Button">
+            <Setter Property="Foreground" Value="#10160B"/>
+            <Setter Property="FontSize" Value="15"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="bd" CornerRadius="11" Height="48">
+                            <Border.Background>
+                                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                    <GradientStop Color="#E4FF6B" Offset="0"/>
+                                    <GradientStop Color="#A6D63F" Offset="1"/>
+                                </LinearGradientBrush>
+                            </Border.Background>
+                            <Border.Effect>
+                                <DropShadowEffect Color="#D0F252" BlurRadius="22" ShadowDepth="0" Opacity="0.55"/>
+                            </Border.Effect>
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="bd" Property="Opacity" Value="0.4"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <Border CornerRadius="18" Margin="10">
+        <Border.Effect>
+            <DropShadowEffect Color="#000000" BlurRadius="30" ShadowDepth="0" Opacity="0.6"/>
+        </Border.Effect>
+        <Border.Background>
+            <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                <GradientStop Color="#0E1118" Offset="0"/>
+                <GradientStop Color="#141A24" Offset="0.5"/>
+                <GradientStop Color="#10151D" Offset="1"/>
+            </LinearGradientBrush>
+        </Border.Background>
+
+        <Grid Margin="34,22,34,28">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <Grid Grid.Row="0" MouseLeftButtonDown="TitleBar_Drag" Background="Transparent">
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <Border Width="34" Height="34" CornerRadius="9" Background="{StaticResource Accent}">
+                        <TextBlock Text="BF" FontWeight="Bold" Foreground="#10160B"
+                                   HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                    <StackPanel Margin="12,0,0,0" VerticalAlignment="Center">
+                        <TextBlock Text="Mobile Tester" Foreground="{StaticResource TextMain}"
+                                   FontSize="17" FontWeight="SemiBold"/>
+                        <TextBlock Text="Real WebKit and Chromium engines" Foreground="{StaticResource TextMuted}"
+                                   FontSize="11"/>
+                    </StackPanel>
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                    <Button Content="—" Click="Min_Click" Width="34" Height="30" Foreground="{StaticResource TextMuted}"
+                            Background="Transparent" BorderThickness="0" FontSize="15" Cursor="Hand"/>
+                    <Button Content="X" Click="Close_Click" Width="34" Height="30" Foreground="{StaticResource TextMuted}"
+                            Background="Transparent" BorderThickness="0" FontSize="13" Cursor="Hand"/>
+                </StackPanel>
+            </Grid>
+
+            <TextBlock Grid.Row="1" Text="URL TO TEST" Foreground="{StaticResource TextMuted}"
+                       FontSize="11" FontWeight="SemiBold" Margin="2,30,0,8"/>
+            <TextBox x:Name="UrlBox" Grid.Row="2" Style="{StaticResource NiceTextBox}"
+                     Text="https://badanfit.ir/ai-bodybuilding-videos.html"/>
+
+            <TextBlock Grid.Row="3" Text="DEVICE" Foreground="{StaticResource TextMuted}"
+                       FontSize="11" FontWeight="SemiBold" Margin="2,20,0,8"/>
+            <ComboBox x:Name="DeviceBox" Grid.Row="4" Style="{StaticResource NiceCombo}"
+                      ItemContainerStyle="{StaticResource NiceComboItem}" SelectedIndex="0"/>
+
+            <Grid Grid.Row="6" Margin="0,24,0,0">
+                <TextBlock x:Name="StatusText" VerticalAlignment="Center"
+                           Foreground="{StaticResource TextMuted}" FontSize="12.5" TextTrimming="CharacterEllipsis"/>
+                <Button x:Name="LaunchBtn" Content="Launch" Width="160"
+                        HorizontalAlignment="Right" Style="{StaticResource LaunchButton}"
+                        Click="LaunchBtn_Click"/>
+            </Grid>
+        </Grid>
+    </Border>
+</Window>
